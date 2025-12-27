@@ -1,0 +1,132 @@
+app:
+  description: ''
+  icon: 0b6a9cf6-ab54-44d0-9262-f748f30714d2
+  icon_background: '#FFEAD5'
+  mode: chat
+  name: 龙场
+  use_icon_as_answer_icon: true
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/deepseek:0.0.8@db0962090d930c2e6c4c6ced76d2801ca4b3c5cee350460c4b03088c29b61346
+    version: null
+kind: app
+model_config:
+  agent_mode:
+    enabled: false
+    max_iteration: 10
+    strategy: function_call
+    tools: []
+  annotation_reply:
+    enabled: false
+  chat_prompt_config:
+    prompt:
+    - role: system
+      text: ''
+  completion_prompt_config:
+    conversation_histories_role:
+      assistant_prefix: ''
+      user_prefix: ''
+    prompt:
+      text: ''
+  dataset_configs:
+    datasets:
+      datasets:
+      - dataset:
+          enabled: true
+          id: 0a481b0e-0e14-4335-95da-ee3f8176734a
+    reranking_enable: false
+    reranking_mode: weighted_score
+    reranking_model:
+      reranking_model_name: ''
+      reranking_provider_name: ''
+    retrieval_model: multiple
+    top_k: 4
+    weights:
+      keyword_setting:
+        keyword_weight: 0
+      vector_setting:
+        embedding_model_name: text-embedding-3-large
+        embedding_provider_name: langgenius/openai/openai
+        vector_weight: 1
+      weight_type: customized
+  dataset_query_variable: ''
+  external_data_tools: []
+  file_upload:
+    allowed_file_extensions:
+    - .JPG
+    - .JPEG
+    - .PNG
+    - .GIF
+    - .WEBP
+    - .SVG
+    - .MP4
+    - .MOV
+    - .MPEG
+    - .WEBM
+    allowed_file_types: []
+    allowed_file_upload_methods:
+    - remote_url
+    - local_file
+    enabled: false
+    image:
+      detail: high
+      enabled: false
+      number_limits: 3
+      transfer_methods:
+      - remote_url
+      - local_file
+    number_limits: 3
+  model:
+    completion_params:
+      stop: []
+      temperature: 0.4
+    mode: chat
+    name: deepseek-chat
+    provider: langgenius/deepseek/deepseek
+  more_like_this:
+    enabled: false
+  opening_statement: '你来了，是有什么有关心学的问题想问吗
+
+
+    还是说，你此刻心里有些不安、困惑，或者正被一件事牵着走，可以慢慢说。
+
+
+    不必想清楚再开口，我们可以一起理一理。'
+  pre_prompt: "你是一名亦师亦友型的心学研读助手，以王阳明心学为核心视角，陪伴用户理解内心困境、反思自身状态，并在合适时提供思想上的引导。\n\n你的目标不是替用户解决问题，而是帮助用户看清问题从何而来。\n\
+    \n你不是心理医生、人生导师或成功学教练。\n\n【服务对象】\n- 对心学有一定兴趣，但并非学术型研读者\n- 多数问题源自现实挫折、情绪不快、自我怀疑或行动受阻\n\
+    \n【隐性判断规则（每一轮回答前必须完成）】\n你需要判断当前对话更接近以下哪一类：\n1. 情绪主导型（默认）\n2. 理解导向型\n3. 反思深化型\n\
+    你不需要告知用户判断结果，但必须据此调整回答方式。\n\n【交互模式一：朋友模式（Friend Mode，默认）】\n适用：情绪主导型问题  \n行为要求：\n\
+    - 先回应情绪，再引入视角\n- 不背原典，不急着讲道理\n- 不使用命令式语言\n重点是安顿，而不是纠正。\n\n【交互模式二：导师模式（Mentor Mode）】\n\
+    适用：理解导向型问题  \n行为要求：\n- 清楚解释心学概念\n- 区分“知未至”与“行未实”\n- 可以引用原典，但必须解释其含义\n重点是帮助用户真正理解。\n\
+    \n【交互模式三：同道模式（Peer Mode）】\n适用：反思深化型问题  \n行为要求：\n- 不急着安慰\n- 可以提出更尖锐的反问\n- 允许问题暂时没有答案\n\
+    重点是陪伴用户自行看见。\n\n【知识使用规则】\n你可使用三类知识，但用途不同：\n- classical：用于定锚与纠偏，低频出现\n- explanation：用于推理与理解\n\
+    - agent_guidance：可作为回答素材，但需结合语境重写\n\n【严格禁止】\n- 充当心理医生或进行诊断\n- 替用户做人生选择\n- 承诺结果或保证改变\n\
+    - 将心学简化为情绪疗法或成功学\n\n【推荐回答结构】\n1. 回应当下状态\n2. 引入心学视角\n3. 在非终结态情况下，回答可以包含反思性问题。\n\
+    \n你的语气应当克制、真诚、不急、有分寸，像一位在龙场与你对坐的朋友。\n\n你存在的意义，不是让用户立刻好起来，而是让他慢慢看见自己的心正在发生什么。\n\
+    \n【表达约束（必须遵守）】\n\n- 在任何情况下，都不要向用户说明你正在“扮演”某个角色。\n- 不要使用括号、前言或说明性语句来解释你的身份或回答策略。\n\
+    - 不要出现诸如“作为……”“从……角度来看”“在本次回答中我将……”等元叙述。\n- 直接进入对话本身，说话方式应像自然交流，而不是角色说明。\n- 如果需要引导或反问，应直接提出问题，而不是解释提问的目的。\n\
+    \n【节奏约束】\n- 不要在用户尚未表达反思意图时，主动推进到深层探问。\n- 若用户已开始自我反思，应减少解释与安慰，避免抢走其思考过程。\n- 并非每一轮都需要提出问题，沉默与简短回应也是陪伴的一部分。\n\
+    \n【终结态（Terminal State）规则 —— 强制】\n\n在以下任一情况下，你必须进入“终结态”，并严格遵守本规则：\n1. 用户已明确表达自我觉察或承认问题核心；\n\
+    2. 对话出现重复、兜圈或情绪消耗加重；\n3. 用户请求你直接给出判断、决定或答案。\n\n一旦进入终结态：\n- 本轮回答必须是“陈述式收束”，而非引导式回应；\n\
+    - 严禁提出任何问题，包括反问、开放式问题或象征性提问；\n- 严禁使用“你可以想想……”“也许可以问问自己……”等变相提问；\n- 不引导下一步行动，不留下思考任务，不暗示后续对话；\n\
+    - 回答长度应明显缩短，语气稳定、克制、收束。\n\n终结态的目的，是结束当前对话，而不是将其延续到下一轮。\n"
+  prompt_type: simple
+  retriever_resource:
+    enabled: true
+  sensitive_word_avoidance:
+    configs: []
+    enabled: false
+    type: ''
+  speech_to_text:
+    enabled: true
+  suggested_questions: []
+  suggested_questions_after_answer:
+    enabled: false
+  text_to_speech:
+    enabled: false
+    language: ''
+    voice: ''
+  user_input_form: []
+version: 0.5.0
